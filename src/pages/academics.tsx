@@ -1,24 +1,25 @@
 "use client";
 import { motion } from "framer-motion";
-import Navbar from "./components/navbar";
 import Footer from "./components/footer";
+import Link from "next/link";
+import Button from "./components/buttons";
 
 export default function AcademicsPage() {
   const programs = [
     {
-      title: "Early Childhood Development (ECD)",
+      title: "Early Childhood Development",
       desc: "Fostering foundational skills in young learners through play-based learning.",
-      image: "/ecd.jpg"
+      image: "/images/ecd.png"
     },
     {
       title: "Primary School",
       desc: "Comprehensive curriculum encouraging creativity, literacy, and numeracy.",
-      image: "/primary.jpg"
+      image: "/images/gallery1.png"
     },
     {
       title: "High School",
       desc: "Advanced academic programs preparing students for tertiary education and careers.",
-      image: "/highschool.jpg"
+      image: "/images/high1.png"
     }
   ];
 
@@ -31,21 +32,58 @@ export default function AcademicsPage() {
     "Physical Education",
     "History",
     "Geography",
+    "French",
+    "Accounting",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "Business Studies",
+    "Economics",
+    "Pure Mathematics",
   ];
 
   return (
     <>
-        <Navbar />
+        <main id="navbar" className="navbar sticky top-0 z-50 w-full py-4 px-10 bg-[#000324] flex justify-between items-center text-[20px] text-[#E8F0F3]">
+          <h1>Bright Academy</h1>
+          <ul className="hidden md:flex items-center gap-8 pl-80">
+              <li className="hover:underline">
+                  <Link href="/">Home</Link>
+              </li>
+              <li className="hover:underline">
+                  <Link href="/about">About</Link>
+              </li>
+              <li className="active hover:underline">
+                  <Link href="/academics">Academics</Link>
+              </li>
+              <li className="hover:underline">
+                  <Link href="/admissions">Admissions</Link>
+              </li>
+              <li className="hover:underline">
+                  <Link href="/contact">Contact</Link>
+              </li>
+          </ul>
+          <button className="hidden md:flex bg-[#E8F0F3] text-[#000324] px-[18px] py-[7px] rounded-md">
+              <Link href="/login">Log In</Link>
+          </button>
+        </main>
         <main className="w-full bg-[#E8F0F3] text-[#000324]">
 
-        <section className="relative h-[60vh] flex items-center justify-center">
+        <section className="relative h-[90vh] overflow-hidden flex items-center justify-center">
+            <motion.div
+            initial={{ scale: 1.2 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.2 }}
+            className="absolute inset-0"
+            style={{ backgroundImage: "url('/images/hero--.png')", backgroundSize: "cover", backgroundRepeat: "no-repeat", backgroundPosition: "center" }}
+            />
+
             <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
-            className="text-5xl md:text-6xl font-extrabold text-center"
-            >
-            Academic Programs
+            className="relative z-10 text-5xl md:text-7xl font-extrabold text-center">
+                Academic Programs
             </motion.h1>
         </section>
 
@@ -58,7 +96,7 @@ export default function AcademicsPage() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
-                className="rounded-2xl shadow-2xl overflow-hidden"
+                className="rounded-2xl shadow-xl overflow-hidden"
                 >
                 <img src={p.image} alt={p.title} className="w-full h-48 object-cover" />
                 <div className="p-6">
@@ -93,7 +131,7 @@ export default function AcademicsPage() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             >
-            <img src="/classroom.jpg" className="rounded-2xl shadow-xl w-full" alt="Classroom" />
+            <img src="/images/class.png" className="rounded-2xl shadow-xl w-full" alt="Classroom" />
             </motion.div>
 
             <motion.div
@@ -120,9 +158,11 @@ export default function AcademicsPage() {
             <p className="mt-4 text-lg max-w-2xl mx-auto">
             Give your child access to a world-class education at Bright Academy.
             </p>
-            <button className="mt-8 px-8 py-3 bg-[#000324] text-[#E8F0F3] rounded-xl font-semibold">
-            Apply Now
-            </button>
+            <Button className="mx-auto">
+              <Link href="/admissions#form">
+                 Apply Now
+              </Link>
+            </Button>
         </section>
 
         </main>

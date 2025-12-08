@@ -1,26 +1,56 @@
 "use client";
 import { motion } from "framer-motion";
-import Navbar from "./components/navbar";
 import Footer from "./components/footer";
+import Link from "next/link";
+import Button from "./components/buttons";
 
 export default function ContactPage() {
   return (
     <>
-        <Navbar />
+        <main id="navbar" className="navbar sticky top-0 z-50 w-full py-4 px-10 bg-[#000324] flex justify-between items-center text-[20px] text-[#E8F0F3]">
+            <h1>Bright Academy</h1>
+            <ul className="hidden md:flex items-center gap-8 pl-80">
+                <li className="hover:underline">
+                    <Link href="/">Home</Link>
+                </li>
+                <li className="hover:underline">
+                    <Link href="/about">About</Link>
+                </li>
+                <li className="hover:underline">
+                    <Link href="/academics">Academics</Link>
+                </li>
+                <li className="hover:underline">
+                    <Link href="/admissions">Admissions</Link>
+                </li>
+                <li className="active hover:underline">
+                    <Link href="/contact">Contact</Link>
+                </li>
+            </ul>
+            <button className="hidden md:flex bg-[#E8F0F3] text-[#000324] px-[18px] py-[7px] rounded-md">
+                <Link href="/login">Log In</Link>
+            </button>
+        </main>
         <main className="w-full bg-[#E8F0F3] text-[#000324]">
        
-        <section className="relative h-[60vh] flex items-center justify-center">
+        <section className="relative h-[90vh] overflow-hidden flex items-center justify-center">
+            <motion.div
+            initial={{ scale: 1.2 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.2 }}
+            className="absolute inset-0"
+            style={{ backgroundImage: "url('/images/hero--.png')", backgroundSize: "cover", backgroundRepeat: "no-repeat", backgroundPosition: "center" }}
+            />
+
             <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
-            className="text-5xl md:text-6xl font-extrabold text-center"
-            >
-            Contact Us
+            className="relative z-10 text-5xl md:text-7xl font-extrabold text-center">
+                Contact Us
             </motion.h1>
         </section>
 
-        <section className="py-20 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <section id="message" className="py-20 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
             <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -85,9 +115,11 @@ export default function ContactPage() {
             <p className="mt-4 text-lg max-w-2xl mx-auto">
             Reach out today and our team will get back to you as soon as possible.
             </p>
-            <button className="mt-8 px-8 py-3 bg-[#000324] text-[#E8F0F3] rounded-xl font-semibold">
-            Contact Us
-            </button>
+            <Button className="mx-auto">
+                <Link href="/contact#message">
+                    Contact Us
+                </Link>
+            </Button>
         </section>
         </main>
         <Footer />

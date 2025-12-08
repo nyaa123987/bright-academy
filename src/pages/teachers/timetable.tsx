@@ -42,21 +42,17 @@ export default function Home() {
       });
     }
 
-    //28:40
-
     function handleDropdownClick(e: Event) {
       if (e.currentTarget instanceof HTMLButtonElement) {
         toggleSubMenu(e.currentTarget);
       }
     }
 
-    // Attach listeners
     toggleButton?.addEventListener("click", toggleSidebar);
 
     const dropdownButtons = document.querySelectorAll<HTMLButtonElement>(".dropdown-btn");
     dropdownButtons.forEach((btn) => btn.addEventListener("click", handleDropdownClick));
 
-    // Cleanup
     return () => {
       toggleButton?.removeEventListener("click", toggleSidebar);
       dropdownButtons.forEach((btn) =>
@@ -144,19 +140,40 @@ export default function Home() {
       </nav>
 
       <main className="main">
+
         <div className="container">
-          <h2>Hello World timetable</h2>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta voluptas qui et quisquam neque quod molestiae voluptatibus, doloribus deleniti, itaque at consectetur! Expedita, quibusdam. Doloremque voluptates error quaerat quis provident!</p>
+          <h2>Your Weekly Timetable</h2>
+          <p>
+            Below is your personal teaching schedule for the week. 
+            You can view lessons by day, check classroom allocations, 
+            and keep track of upcoming sessions for all your classes.
+          </p>
         </div>
+
         <div className="container">
-          <h2>Example Heading</h2>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos illo modi cumque ipsam! Commodi voluptates illo maiores ipsum nobis quod non sit sapiente, molestias autem quisquam laborum iste! Eos velit inventore accusantium. Suscipit dolore sequi sunt incidunt ex, nulla reprehenderit error consequatur odit mollitia distinctio nesciunt minus accusamus quibusdam natus.</p>
+          <h2>How to Use This Page</h2>
+          <p>
+            • Click on any class to view lesson details or prepare teaching materials.<br />
+            • Hover over a period to view the subject, class group, and room number.<br />
+            • Use the sidebar to switch between classes, gradebooks, and lesson plans quickly.<br />
+            • Timetable updates made by the administration will automatically reflect here.
+          </p>
         </div>
+
         <div className="container">
-          <h2>Our Website</h2>
-          <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Tempore, excepturi! Aperiam, minus asperiores! Quas ipsam odit, deserunt placeat ipsum consectetur recusandae dicta, nulla non, quibusdam molestias tenetur aliquid maiores soluta sed fugit totam consequuntur. Sapiente nulla iste sint nam voluptate consequuntur nisi minima officiis a.</p>
+          <h2>This Week at a Glance</h2>
+          <p>
+            • Total Lessons: 18<br />
+            • Free Periods: 4<br />
+            • Most Busy Day: Wednesday<br />
+            • Next Upcoming Lesson: Form 4N — Mathematics (10:40 AM, Room 12)<br /><br />
+            Make sure you have uploaded lesson plans for each scheduled session. 
+            You can manage your lesson plans using the “Lesson Plans” page in the sidebar.
+          </p>
         </div>
+
       </main>
+
     </section>
   );
 }

@@ -1,22 +1,52 @@
 "use client";
 import { motion } from "framer-motion";
-import Navbar from "./components/navbar";
 import Footer from "./components/footer";
+import Button from "./components/buttons";
+import Link from "next/link";
 
 export default function AdmissionsPage() {
   return (
     <>
-        <Navbar />
+        <main id="navbar" className="navbar sticky top-0 z-50 w-full py-4 px-10 bg-[#000324] flex justify-between items-center text-[20px] text-[#E8F0F3]">
+            <h1>Bright Academy</h1>
+            <ul className="hidden md:flex items-center gap-8 pl-80">
+                <li className="hover:underline">
+                    <Link href="/">Home</Link>
+                </li>
+                <li className="hover:underline">
+                    <Link href="/about">About</Link>
+                </li>
+                <li className="hover:underline">
+                    <Link href="/academics">Academics</Link>
+                </li>
+                <li className="active hover:underline">
+                    <Link href="/admissions">Admissions</Link>
+                </li>
+                <li className="hover:underline">
+                    <Link href="/contact">Contact</Link>
+                </li>
+            </ul>
+            <button className="hidden md:flex bg-[#E8F0F3] text-[#000324] px-[18px] py-[7px] rounded-md">
+                <Link href="/login">Log In</Link>
+            </button>
+        </main>
         <main className="w-full bg-[#E8F0F3] text-[#000324]">
         
-        <section className="relative h-[60vh] flex items-center justify-center">
+        <section className="relative h-[90vh] overflow-hidden flex items-center justify-center">
+            <motion.div
+            initial={{ scale: 1.2 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.2 }}
+            className="absolute inset-0"
+            style={{ backgroundImage: "url('/images/hero--.png')", backgroundSize: "cover", backgroundRepeat: "no-repeat", backgroundPosition: "center" }}
+            />
+
             <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
-            className="text-5xl md:text-6xl font-extrabold text-center"
-            >
-            Admissions
+            className="relative z-10 text-5xl md:text-7xl font-extrabold text-center">
+                Admissions
             </motion.h1>
         </section>
 
@@ -41,17 +71,20 @@ export default function AdmissionsPage() {
             </ul>
             </motion.div>
 
-            <motion.img
-            src="/admissions.jpg"
-            alt="Admissions"
-            className="rounded-2xl shadow-xl w-full"
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            />
+            <div className="w-full h-[70vh] overflow-hidden">
+                <motion.img
+                src="/images/desk.png"
+                alt="Admissions"
+                className="rounded-2xl shadow-xl w-full h-full object-cover object-center"
+                initial={{ opacity: 0, x: 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                />
+            </div>
+            
         </section>
 
-        <section className="py-20 px-6 max-w-3xl mx-auto rounded-2xl shadow-lg">
+        <section id="form" className="py-20 px-6 max-w-3xl mx-auto rounded-2xl shadow-lg">
             <h2 className="text-3xl font-bold mb-6 text-center">Application Form</h2>
             <form className="grid gap-6">
             <div className="flex flex-col">
@@ -116,15 +149,16 @@ export default function AdmissionsPage() {
             </div>
         </section>
 
-        {/* FINAL CTA */}
         <section className="py-24 text-center">
             <h2 className="text-4xl font-bold">Start Your Application Today</h2>
             <p className="mt-4 text-lg max-w-2xl mx-auto">
             Join Bright Academy and give your child a bright future.
             </p>
-            <button className="mt-8 px-8 py-3 bg-[#000324] text-[#E8F0F3] rounded-xl font-semibold">
-            Apply Now
-            </button>
+            <Button className="mx-auto">
+                <Link href="/admissions#form">
+                    Apply Now
+                </Link>
+            </Button>
         </section>
         </main>
         <Footer />

@@ -26,6 +26,7 @@
 html {
   font-family: Poppins, 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, Helvetica, sans-serif;
   line-height: 1.5rem;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -50,7 +51,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   text-wrap: nowrap;
-  -ms-overflow-style: none;   /* IE and Edge */
+  -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
@@ -287,6 +288,7 @@ body {
   text-align: start;
   align-content: start;
   padding: 1em;
+  padding-top: 1.5em;
 }
 
 @keyframes scroll {
@@ -294,7 +296,6 @@ body {
   to {translate: -100%;}
 }
 
-/* hero bottom */
 .custom-shape-divider-bottom-1764234624 {
     position: absolute;
     bottom: 0;
@@ -316,4 +317,8 @@ body {
     fill: none;
     stroke: #000324;
     stroke-width: 3;
+}
+
+#navbar ul li.active {
+  color: var(--accent-clr);
 }

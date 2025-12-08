@@ -1,4 +1,5 @@
 import Button from "./buttons";
+import Link from "next/link";
 
 export default function CTA() {
   return (
@@ -11,7 +12,7 @@ export default function CTA() {
         </p>
 
         <Button className="mx-auto">
-          Apply Now
+          <Link href="/admissions#form">Apply Now</Link>
         </Button>
 
       </div>

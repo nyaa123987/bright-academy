@@ -1,12 +1,11 @@
 import H2 from "./h2";
-import H3 from "./h3";
 import P1 from "./p1";
 
 export default function Teachers() {
   const teachers = [
-    { name: "Mrs. Chikande", role: "Headmistress", image: "/teacher1.jpg" },
-    { name: "Mr. Moyo", role: "Science Teacher", image: "/teacher2.jpg" },
-    { name: "Miss Dube", role: "Mathematics", image: "/teacher3.jpg" },
+    { name: "Mrs. Chikande", role: "Headmistress", image: "/images/teacher1.png" },
+    { name: "Mr. Moyo", role: "Science Teacher", image: "/images/teacher2.png" },
+    { name: "Miss Dube", role: "Mathematics", image: "/images/teacher3.png" },
   ];
 
   return (
@@ -19,15 +18,15 @@ export default function Teachers() {
           {teachers.map((t, i) => (
             <div 
               key={i}
-              className="bg-[#E8F0F3] p-6 rounded-2xl shadow-2xl text-center"
+              className="bg-[#E8F0F3] p-6 rounded-2xl shadow-xl text-center"
             >
               <img 
                 src={t.image} 
                 alt={t.name} 
-                className="w-40 h-40 mx-auto rounded-full object-cover"
+                className="w-60 h-60 mx-auto rounded-full object-cover"
               />
 
-              <H3>{t.name}</H3>
+              <h3 className="text-xl md:text-2xl font-semibold pt-4 pb-0">{t.name}</h3>
               <P1>{t.role}</P1>
             </div>
           ))}

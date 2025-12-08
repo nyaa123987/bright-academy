@@ -1,11 +1,11 @@
 export default function Gallery() {
   const images = [
-    "/gallery1.jpg",
-    "/gallery2.jpg",
-    "/gallery3.jpg",
-    "/gallery4.jpg",
-    "/gallery5.jpg",
-    "/gallery6.jpg",
+    "/images/gallery1.png",
+    "/images/gallery2.png",
+    "/images/gallery3.png",
+    "/images/gallery4.png",
+    "/images/gallery5.png",
+    "/images/gallery6.png",
   ];
 
   return (

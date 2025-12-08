@@ -1,17 +1,20 @@
 import H2 from "./h2";
 import P from "./p";
 import Button from "./buttons";
+import Link from "next/link";
 
 export default function About() {
   return (
     <section className="py-20 bg-[#E8F0F3] text-[#000324] h-screen flex">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
 
-        <img 
-          src="/school.jpg" 
-          className="rounded-2xl shadow-xl"
-          alt="School"
-        />
+        <div className="w-full h-[65vh] overflow-hidden">
+          <img 
+            src="/images/school.png" 
+            className="w-full h-full object-cover object-center rounded-2xl"
+            alt="School"
+          />
+        </div>
 
         <div>
           <H2 className="text-start">About Our School</H2>
@@ -22,7 +25,7 @@ export default function About() {
           </P>
 
           <Button>
-            Learn More
+            <Link href="/about">Learn More</Link>
           </Button>
         </div>
 

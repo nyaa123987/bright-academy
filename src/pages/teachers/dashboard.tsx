@@ -42,21 +42,17 @@ export default function Home() {
       });
     }
 
-    //28:40
-
     function handleDropdownClick(e: Event) {
       if (e.currentTarget instanceof HTMLButtonElement) {
         toggleSubMenu(e.currentTarget);
       }
     }
 
-    // Attach listeners
     toggleButton?.addEventListener("click", toggleSidebar);
 
     const dropdownButtons = document.querySelectorAll<HTMLButtonElement>(".dropdown-btn");
     dropdownButtons.forEach((btn) => btn.addEventListener("click", handleDropdownClick));
 
-    // Cleanup
     return () => {
       toggleButton?.removeEventListener("click", toggleSidebar);
       dropdownButtons.forEach((btn) =>
@@ -144,19 +140,38 @@ export default function Home() {
       </nav>
 
       <main className="main">
+
         <div className="container">
-          <h2>Hello World</h2>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta voluptas qui et quisquam neque quod molestiae voluptatibus, doloribus deleniti, itaque at consectetur! Expedita, quibusdam. Doloremque voluptates error quaerat quis provident!</p>
+          <h2>Welcome Back, Teacher</h2>
+          <p>
+            Here's a quick overview of your day: upcoming lessons, pending assignments, 
+            new messages, and important school announcements. Use the links on the left 
+            to manage your timetable, classes, gradebook, and more.
+          </p>
         </div>
+
         <div className="container">
-          <h2>Example Heading</h2>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos illo modi cumque ipsam! Commodi voluptates illo maiores ipsum nobis quod non sit sapiente, molestias autem quisquam laborum iste! Eos velit inventore accusantium. Suscipit dolore sequi sunt incidunt ex, nulla reprehenderit error consequatur odit mollitia distinctio nesciunt minus accusamus quibusdam natus.</p>
+          <h2>Today's Classes</h2>
+          <p>
+            • Form 2I – Mathematics (09:00 – 10:00)<br/>
+            • Form 4N – Mathematics (11:30 – 12:30)<br/>
+            • Form 4B – Mathematics (14:00 – 15:00)<br/><br/>
+            Keep track of attendance, lesson plans, and class activities using the sidebar options.
+          </p>
         </div>
+
         <div className="container">
-          <h2>Our Website</h2>
-          <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Tempore, excepturi! Aperiam, minus asperiores! Quas ipsam odit, deserunt placeat ipsum consectetur recusandae dicta, nulla non, quibusdam molestias tenetur aliquid maiores soluta sed fugit totam consequuntur. Sapiente nulla iste sint nam voluptate consequuntur nisi minima officiis a.</p>
+          <h2>Notifications</h2>
+          <p>
+            • 3 students submitted late assignments for Form 2I.<br/>
+            • New message from the Head of Department.<br/>
+            • School event: Staff meeting on Friday at 2 PM.<br/><br/>
+            Visit the Messaging or Assignments sections to review details.
+          </p>
         </div>
+
       </main>
+
     </section>
   );
 }
